@@ -5,3 +5,6 @@ __pycache__/
 # OS / editor cruft
 .DS_Store
 *.swp
+
+# Playwright MCP scratch output
+.playwright-mcp/
