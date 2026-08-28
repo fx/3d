@@ -42,7 +42,7 @@ chamfer   = 1.2;        // top-edge chamfer (outer + window)
 hole_dx      = 177.8;   // horizontal center-to-center (7")
 hole_dy      = 120.65;  // vertical center-to-center (4 3/4")
 hole_d       = 6.6;     // clearance for ~1/4" / M6 screws
-hole_rows    = 2;       // 2 = four holes (top + bottom), 1 = two holes (top only)
+bottom_holes = true;    // false = top 2 holes only (skip the bottom pair)
 pen_wall     = 6;       // material around the hole inside its peninsula
 pen_margin   = 4;       // material past the hole (toward the window)
 countersink  = true;
@@ -52,7 +52,7 @@ top_text    = "";
 bottom_text = "MERZ LECKT EIER";
 text_size   = 10;
 text_depth  = 0.6;
-text_font   = "Liberation Sans:style=Bold";
+text_font   = "Hack Nerd Font Mono:style=Bold";
 
 /* ---------- Hidden sliding-tenon joint ---------- */
 ten_len   = 18;
@@ -68,7 +68,7 @@ win_top =  oh/2 - band_top;
 win_bot = -(oh/2 - band_bot);
 win_x   =  ow/2 - band_side;
 pen_w   = hole_d + 2*pen_wall;
-hole_ys = hole_rows == 2 ? [hole_dy/2, -hole_dy/2] : [hole_dy/2];
+hole_ys = bottom_holes ? [hole_dy/2, -hole_dy/2] : [hole_dy/2];
 holes   = [ for (sx=[-hole_dx/2, hole_dx/2], sy=hole_ys) [sx, sy] ];
 top_cy  = ( win_top + oh/2)/2;                       // top rail center (tenon)
 bot_cy  = ( win_bot - oh/2)/2;                       // bottom rail center (tenon/text)
