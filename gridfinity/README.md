@@ -2,7 +2,7 @@
 
 Three kinds of thing live here:
 
-- **Baseplates** (`baseplate-*.stl`) — generated straight from upstream
+- **Baseplates** (`baseplates/`) — generated straight from upstream
   [kennetek/gridfinity-rebuilt-openscad](https://github.com/kennetek/gridfinity-rebuilt-openscad)
   with nothing but `-D` overrides. No `.scad` of ours; the commands below are the source.
 - **Tool holders** — one folder per tool, our own `.scad` built against upstream's `src/`
@@ -516,29 +516,48 @@ All of these print pockets-up with no supports. The magnet pockets bridge themse
 
 ## Baseplates
 
-`baseplate-*-magnet-m3-countersink.stl` — screw-together, magnet pockets, M3 holes to bolt
-neighbouring plates together, countersunk through-holes for mounting. Checked in at 1x3, 1x5,
-1x6, 3x4, 3x5, 3x6 and 5x5:
+`baseplates/baseplate-*-magnet-m3-countersink.stl` — screw-together, magnet pockets, M3 holes
+to bolt neighbouring plates together, countersunk through-holes for mounting.
+
+Named `<gridx>x<gridy>` with the **larger number first**, so the name is also the print
+orientation: X is the long axis. A plate is 90°-symmetric, so `5x3` and `3x5` are the same
+part — only one of each pair is checked in.
+
+Footprint is a flat 42 mm per base, unlike a bin's 41.5 mm — the plate is the full pitch.
+
+| File | Bases | Footprint (mm) |
+| --- | --- | --- |
+| `baseplate-3x1-…` | 3 | 126 × 42 |
+| `baseplate-5x1-…` | 5 | 210 × 42 |
+| `baseplate-6x1-…` | 6 | 252 × 42 |
+| `baseplate-4x3-…` | 12 | 168 × 126 |
+| `baseplate-5x3-…` | 15 | 210 × 126 |
+| `baseplate-6x3-…` | 18 | 252 × 126 |
+| `baseplate-5x4-…` | 20 | 210 × 168 |
+| `baseplate-5x5-…` | 25 | 210 × 210 |
+
+All are 11.75 mm tall. The 6-wide plates are 252 mm on an X1C's 256 mm plate — 2 mm per
+side, 0° only, and no rotation helps (see [Printing on an X1C](#printing-on-an-x1c)).
 
 ```sh
 cd gridfinity-rebuilt-openscad
-for size in 1x3 1x5 1x6 3x4 3x5 3x6 5x5; do
+for size in 3x1 5x1 6x1 4x3 5x3 6x3 5x4 5x5; do
   x=${size%x*}; y=${size#*x}
-  openscad -o ../baseplate-$size-magnet-m3-countersink.stl \
+  openscad -o ../baseplates/baseplate-$size-magnet-m3-countersink.stl \
     -D gridx=$x -D gridy=$y -D style_plate=3 -D style_hole=1 \
     -D enable_magnet=true -D '$fn=128' \
     gridfinity-rebuilt-baseplate.scad
 done
 ```
 
-`baseplate-1x3-magnet.stl` — same plate without the screw-together holes. Functional
-equivalent of [Magnet Light Baseplate](https://www.printables.com/model/250550-gridfinity-magnet-light-baseplate)
-(that model is Fusion-only; no OpenSCAD source exists):
+Same plate without the screw-together holes — functional equivalent of
+[Magnet Light Baseplate](https://www.printables.com/model/250550-gridfinity-magnet-light-baseplate)
+(that model is Fusion-only; no OpenSCAD source exists). Not checked in:
 
 ```sh
 cd gridfinity-rebuilt-openscad
-openscad -o ../baseplate-1x3-magnet.stl \
-  -D gridx=1 -D gridy=3 -D style_plate=2 \
+openscad -o ../baseplates/baseplate-3x1-magnet.stl \
+  -D gridx=3 -D gridy=1 -D style_plate=2 \
   -D enable_magnet=true -D '$fn=128' \
   gridfinity-rebuilt-baseplate.scad
 ```
