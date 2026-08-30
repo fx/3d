@@ -37,6 +37,7 @@ One folder per tool, `.scad` and `.stl` together. Render from inside the folder 
 | `wera-tool-check-plus-2/` | 5x3, 5u | 209.5 × 125.5 × 38.55 | Wera Tool-Check PLUS 2, in its case |
 | `pinecil-solder-tray/` | 5x3, 5u | 209.5 × 125.5 × 38.55 | Sleeved Pinecil + tip, desoldering pump, 8 spare tips |
 | `fanttik-nex-s1-tray/` | 4x3, 8u | 167.5 × 125.5 × 59.55 | Two Ø35 × 153 mm capsules (Fanttik Nex S1 + companion), 24 hex bits |
+| `ifixit-manta-tray/` | 6x5, 8u | 251.5 × 209.5 × 59.55 | iFixit Manta 112-bit kit — case top and bit tray, out of the case |
 
 Every one of them asserts its own fit and echoes the resulting pocket, wall and floor
 dimensions on each render, so a bad parameter fails loudly instead of printing.
@@ -48,6 +49,9 @@ cd pinecil-solder-tray \
   && openscad -o pinecil-solder-tray-5x3x5u-209.5x125.5x38.5mm.stl pinecil-solder-tray.scad
 cd fanttik-nex-s1-tray \
   && openscad -o fanttik-nex-s1-tray-4x3x8u-167.5x125.5x59.5mm.stl fanttik-nex-s1-tray.scad
+cd ifixit-manta-tray \
+  && openscad -o ifixit-manta-fit-test.stl ifixit-manta-fit-test.scad \
+  && openscad -o ifixit-manta-tray-6x5x8u-251.5x209.5x59.5mm.stl ifixit-manta-tray.scad
 ```
 
 ### Gridfinity conformance
@@ -306,6 +310,80 @@ in. The C-ring groove 8 mm from a bit's back end is recorded in the header and *
 printed detent would have to be a ~0.3 mm bump and would make every bit fight its way in and
 out.
 
+### ifixit-manta-tray
+
+The iFixit Manta 112-bit driver kit, taken out of its case: the case **top** lying flat on the
+floor, the **bit tray** sitting on the top, bits standing proud. The case bottom is thrown
+away — the pocket is the case bottom. One plain 217.5 × 177 × 49.8 mm box with R6 corners, a
+1 mm lead-in chamfer and two finger scallops; nothing else.
+
+Manta dimensions are the **donor's, not measured**: "iFixit Manta Gridfinity" from Printables,
+a 6x5x9u SolidWorks solid, read out of its STEP with FreeCAD. Its cavity is two levels —
+217.5 × 177.0 × 19.0 for the case top (floor at z=12) and 217.5 × 176.0 above it for the bit
+tray, R6 internal corners, 17.0 / 16.25 mm walls. The pocket here is the larger of the two, so
+it contains both.
+
+The only independent check is iFixit's own 215.9 × 177.8 × 38.1 mm (8.5 × 7 × 1.5"), and **it
+does not fully agree**:
+
+| | Pocket | iFixit | Margin |
+| --- | --- | --- | --- |
+| Long axis | 217.5 | 215.9 | +1.6 |
+| Short axis | **177.0** | **177.8** | **−0.8** |
+
+Both iFixit figures are round inches, so they are nominal and near-certainly rounded up — but
+that is an argument, not a measurement, which is what the fit test is for. Widening the pocket is
+not free either: 177 → 179 takes the scallops' wall from 3.65 mm to 2.65 at the lip.
+
+**One pocket, not the donor's two.** The donor slides the case top in through a slot in the long
+face and seats the bit tray on the slot's roof. That roof is a 217.5 × 16.75 × 32 mm bar carried
+at its two ends only: printed base-down it is a 217 mm bridge at z=31, and the supports under it
+come out through a 19 × 177 mm slot. Dropping the slot loses the ability to pull the case top
+without lifting the tray, and buys a bin that prints with no supports at all.
+
+**The scallops are the other thing the donor does not have.** A tray filling 217.5 × 177 of a
+217.5 × 177 pocket has no edge to grip and no gap to reach into, so the pocket grows two R22
+bites into the long walls at mid-length — 10 mm past the pocket face, 36.9 mm across where they
+break through, cut to the full 49.8 mm depth. Thumb one side, fingers the other, pinch the
+tray's flank, lift. Full depth rather than down to the tray's seat because the same scallop then
+reaches the case top too; a scallop stopping at z=31 would leave the top as unreachable as the
+tray was.
+
+10 mm of bite is what the wall affords, not what a finger would prefer, and the binding number
+is not the one at the infill:
+
+| | Wall beside the pocket | Left after a 10 mm bite |
+| --- | --- | --- |
+| At the infill (0.95 mm wall) | 15.3 | 5.3 |
+| **At the stacking lip (2.6 mm inward)** | **13.65** | **3.65** |
+
+The lip is what binds, and it is what the assert measures. 12 mm of bite leaves 1.65 mm and is
+not a wall.
+
+**8u, on one measurement: 51.4 mm**, bottom of the case top to the tip of the tallest bit. The
+pocket floor is the base's own top face at 7 mm — the lowest a floor goes over a solid base — so
+everything finishes at 58.4 against an 8u rim of 59.55:
+
+| | z | Against the bin |
+| --- | --- | --- |
+| Pocket floor (= base top) | 7 | 4 mm clear of the magnet pockets' roofs |
+| Bit tray seats | 26 | on the case top's 19 mm — donor figure, reported, not cut for |
+| Top of the tallest bit | **58.4** | **1.15 mm under the rim**, 3.6 over the pocket mouth, 2.4 over the stacking plane |
+
+6.8 + 59.55 = **66.35 mm on the screw-together plate**, level with every other stack here.
+Nothing stacks on it, which costs nothing: 8 units is the whole budget and this bin is all of
+them. The 1.15 mm is the only thing between this and a 9u bin that overruns the drawer by 7 mm,
+so it is asserted rather than assumed.
+
+The first draft of this file was 9u, for 56 mm of contents that were one donor figure plus two
+estimates (19 + 21 + 16). The 51.4 is measured. That is the whole difference between a bin that
+fits the drawer and one that does not.
+
+**Print `ifixit-manta-fit-test.scad` first.** It is the pocket's outline — same variables, pulled
+in through `use`, so it cannot drift — as a 3 mm ring, 5 mm tall, ~20 minutes. Drop the case top
+in. If it seats, print the bin; if it fouls, measure the top and set `pocket_length` /
+`pocket_width`, checking the scallop assert still passes. Print the gauge with a brim.
+
 ## Boxes
 
 `boxes/box.scad` is upstream's standard bin with nothing added. It exists as our own file
@@ -400,6 +478,11 @@ stacking two shaped holders on each other wastes the pocket of the lower one:
 | `box-3x3x8u` / `box-4x3x8u` alone | 8 | 66.35 |
 | two 4u boxes of the same footprint | 8 | 66.35 |
 | `fanttik-nex-s1-tray` (8u) alone | 8 | 66.35 |
+| `ifixit-manta-tray` (8u) alone | 8 | 66.35 |
+
+`ifixit-manta-tray` is the tightest of these and the only one whose *contents* decide `gridz`
+rather than its pocket: 51.4 mm of measured kit on a 7 mm floor finishes 1.15 mm inside the 8u
+rim. 9u would have overrun the drawer by 7 mm.
 
 `box-5x3x3u` partners both 5u holders, so print two. `box-5x3x4u` is left over from the Wera
 holder's earlier 4u form and `box-6x3x3u` from the tray's earlier 6-wide form; neither has a
@@ -417,6 +500,7 @@ if the part is narrow, because a 45° bounding box is `(w + h) / √2` on both a
 | 6x3 (`-D gridx=6` tray, `box-6x3x3u`) | 251.5 × 125.5 | 266.6 — does not fit | 0° only, 2.25 mm per side. |
 | 3x3 (`box-3x3x8u`, `box-3x3x4u`) | **125.5 × 125.5** | 177.5 × 177.5 | Fine at 0°, half the plate. |
 | 4x3 (`box-4x3x8u`, `box-4x3x4u`, `fanttik-nex-s1-tray`) | **167.5 × 125.5** | 207.2 × 207.2 | Fine at 0°. |
+| 6x5 (`ifixit-manta-tray`) | 251.5 × 209.5 | 326.0 — does not fit | 0° only, 2.25 mm per side. The plate is why 6 units is the ceiling. |
 
 For the 6x2, rotated 45° and centred, a corner lands about 9.5 mm from the front-left plate
 corner, which is inside the 18 × 28 mm filament-cutter exclusion zone. Either nudge the part
