@@ -402,7 +402,13 @@ should have. Parameters: `gridx`, `gridy`, `gridz`, `divx`/`divy` (compartment g
 `only_corners`.
 
 Checked in: `box-6x2x5u`, `box-5x3x4u`, `box-5x3x3u`, `box-6x3x3u`, `box-3x3x8u`,
-`box-3x3x4u`, `box-4x3x8u`, `box-4x3x4u`.
+`box-3x3x4u`, `box-4x3x8u`, `box-4x3x4u`, `box-6x5x8u`.
+
+`box-6x5x8u` is the largest box the plate allows without touching printer settings: same
+251.5 × 209.5 footprint as `ifixit-manta-tray`, a full drawer's 8 units, 30 grid cells of
+open tub. 6x6 (251.5 × 251.5) does render and clears the plate by the same 2.25 mm per side,
+but with only 4.5 mm of total slack in Y it cannot be nudged out of the filament-cutter
+exclusion zone — it needs AMS cutting off (see [Printing on an X1C](#printing-on-an-x1c)).
 
 The 3x3s and 4x3s are free-standing storage rather than stack fillers, and the 8u/4u pair
 splits the drawer budget exactly: on the 6.8 mm screw-together plate, one 8u box comes to
@@ -475,7 +481,7 @@ stacking two shaped holders on each other wastes the pocket of the lower one:
 | `box-5x3x3u` + `pinecil-solder-tray` (5u) | 8 | 66.35 |
 | `box-5x3x3u` + `wera-tool-check-plus-2` (5u) | 8 | 66.35 |
 | `box-6x2x5u` + `caliper-neiko-150` (3u) | 8 | 66.35 |
-| `box-3x3x8u` / `box-4x3x8u` alone | 8 | 66.35 |
+| `box-3x3x8u` / `box-4x3x8u` / `box-6x5x8u` alone | 8 | 66.35 |
 | two 4u boxes of the same footprint | 8 | 66.35 |
 | `fanttik-nex-s1-tray` (8u) alone | 8 | 66.35 |
 | `ifixit-manta-tray` (8u) alone | 8 | 66.35 |
@@ -500,7 +506,8 @@ if the part is narrow, because a 45° bounding box is `(w + h) / √2` on both a
 | 6x3 (`-D gridx=6` tray, `box-6x3x3u`) | 251.5 × 125.5 | 266.6 — does not fit | 0° only, 2.25 mm per side. |
 | 3x3 (`box-3x3x8u`, `box-3x3x4u`) | **125.5 × 125.5** | 177.5 × 177.5 | Fine at 0°, half the plate. |
 | 4x3 (`box-4x3x8u`, `box-4x3x4u`, `fanttik-nex-s1-tray`) | **167.5 × 125.5** | 207.2 × 207.2 | Fine at 0°. |
-| 6x5 (`ifixit-manta-tray`) | 251.5 × 209.5 | 326.0 — does not fit | 0° only, 2.25 mm per side. The plate is why 6 units is the ceiling. |
+| 6x5 (`ifixit-manta-tray`, `box-6x5x8u`) | 251.5 × 209.5 | 326.0 — does not fit | 0° only, 2.25 mm per side. The plate is why 6 units is the ceiling. |
+| 6x6 (not checked in) | 251.5 × 251.5 | 355.7 — does not fit | Fits by 2.25 mm per side, but 4.5 mm of slack in Y is not enough to clear the filament-cutter zone: AMS cutting off only. |
 
 For the 6x2, rotated 45° and centred, a corner lands about 9.5 mm from the front-left plate
 corner, which is inside the 18 × 28 mm filament-cutter exclusion zone. Either nudge the part
